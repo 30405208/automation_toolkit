@@ -1,21 +1,31 @@
-<!-- Readme Boilerplate 1.0.0 -->
-<!-- Add latest Elastic License to project folder and update license section first! -->
+<!-- Readme Boilerplate 1.1.0 -->
 <!-- Readme is not complete and checked! -->
+<!-- Badges are not set up!-->
+<!-- Python version unknown. (Use vermin .) -->
 
+<!-- Search this document for "update" -->
 
 # Project Title
 
 <!-- Optional: Add project badges here -->
 
-![Build Status](https://img.shields.io/github/actions/workflow/status/username/repo/ci.yml)
-![PyPI](https://img.shields.io/pypi/v/project-name)
+<!-- GitHub Project Badges (uncomment to use) -->
+<!-- [![Build Status](https://github.com/username/repo/workflows/CI/badge.svg)](https://github.com/username/repo/actions) -->
+<!-- [![Coverage Status](https://coveralls.io/repos/github/username/repo/badge.svg?branch=main)](https://coveralls.io/github/username/repo?branch=main) -->
+<!-- [![GitHub release](https://img.shields.io/github/v/release/username/repo)](https://github.com/username/repo/releases) -->
+<!-- [![License](https://img.shields.io/github/license/username/repo)](LICENSE) -->
+<!-- [![Language](https://img.shields.io/github/languages/top/username/repo)](https://github.com/username/repo) -->
+<!-- [![Dependency Status](https://img.shields.io/david/username/repo)](https://david-dm.org/username/repo) -->
+<!-- [![GitHub stars](https://img.shields.io/github/stars/username/repo?style=social)](https://github.com/username/repo/stargazers) -->
+<!-- [![GitHub forks](https://img.shields.io/github/forks/username/repo?style=social)](https://github.com/username/repo/network) -->
+<!-- [![Made with ❤️](https://img.shields.io/badge/made%20with-%E2%9D%A4-red)](https://github.com/username/repo) -->
 
 ---
 
 ## Description
 
-A short description of what the project does and its purpose.
-Include key context, problems it solves, or goals.
+
+A simple cli calculator, string formatter and number stats tool.
 
 ---
 
@@ -36,45 +46,66 @@ Include key context, problems it solves, or goals.
 ---
 
 ## Installation
+Note: This project requires **Python ?.??** or higher.
+<!-- Update at the end with vermin -->
 
-### For Developers (using Poetry)
+### 1. Download and Install
 
-```bash
-git clone https://github.com/username/project-name.git
-cd project-name
-poetry install
-poetry run python main.py
+Open your terminal or command prompt, navigate to a folder you can keep the file in, and then:
+
+```shell
+git clone https://github.com/30405208/automation_toolkit.git
+pip install -r requirements.txt
 ```
 
-### For Users (without Poetry)
+### 2. Create and activate virtual environment
+In your project folder inside a terminal or command prompt, type:
 
-Install via pip (from PyPI or built wheel):
-
-```bash
-pip install project-name
-python -m project_name
+- macOS / Linux
+```shell
+python3 -m venv .venv
+source .venv/bin/activate
 ```
 
-> Users do not need Poetry—only Python and pip.
+- Windows
+```shell
+py -m venv .venv
+.venv\Scripts\activate
+```
+
+- Install the project for editing
+```shell
+pip install -e .
+```
+
+- To turn off virtual environment:
+```shell
+deactivate
+```
 
 ---
 
 ## Usage
 
-Explain how to run your project, with examples if applicable:
+Activate virtual environment as shown in
+"### 1. Create and activate a virtual environment" above, then:
 
-```bash
-python main.py
-# or
-python -m project_name
+- Windows
+While using (.venv)
+```shell
+python automation_toolkit
 ```
 
-Include code snippets or screenshots if helpful.
-
+- macOS / Linux
+While using (.venv)
+```shell
+python3 automation_toolkit
+```
 ---
 
 ## Features / Key Highlights
 
+<!--Update me -->
 - Feature 1
 - Feature 2
 - Feature 3
@@ -82,6 +113,7 @@ Include code snippets or screenshots if helpful.
 ---
 
 ## Configuration (Optional)
+<!-- update -->
 
 Describe any configuration options, environment variables, or settings:
 
@@ -89,9 +121,12 @@ Describe any configuration options, environment variables, or settings:
 export PROJECT_SETTING=value
 ```
 
+<!-- Discuss any dummy files, by default this should be at least .env_example. Explain how to use-->
+
 ---
 
 ## API / Reference (if applicable)
+<!-- update -->
 
 Document classes, functions, endpoints, or modules:
 
@@ -119,8 +154,6 @@ Guidelines for contributing, reporting issues, or submitting pull requests:
 Instructions for running tests:
 
 ```bash
-poetry run pytest
-# or
 pytest
 ```
 
@@ -130,20 +163,19 @@ pytest
 
 Elastic License.
 
-Play with the source code all you want for your own purposes.
-For commercial use purposes, you must ask me on the link below. 
-Without permission, no commercial use is granted.
+Please feel free to use and adapt this code for any reason.
 
-<!-- This link is untested and not live. -->
-https://github.com/30405208/<repo>/issues/new?assignees=30405208&labels=commercial-request
-<!-- This has not yet been created. -->
-See license.MD included for more information.
+For commercial use (i.e., to generate a direct profit from my work) 
+you must first request permission using the link below.
+
+https://github.com/30405208/automation_toolkit/issues/new?assignees=30405208&labels=commercial-request
+
+See license.MD included for more information in /docs/license.md
 
 ---
 
 ## Acknowledgements / Credits (Optional)
 
-- Project inspirations
-- Libraries used
-- Contributors
-
+Made in Python
+Created by Andy
+Assisted by Chat GPT

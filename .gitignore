@@ -1,0 +1,11 @@
+# Cache and environment files
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+venv/
+*.venv
+
+# Workflow documentation
+dev_workflow.md
