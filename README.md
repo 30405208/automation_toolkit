@@ -5,7 +5,7 @@
 
 <!-- Search this document for "update" -->
 
-# Project Title
+# Automation Toolkit
 
 <!-- Optional: Add project badges here -->
 
