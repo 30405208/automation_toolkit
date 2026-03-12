@@ -55,7 +55,7 @@ Open your terminal or command prompt, navigate to a folder you can keep the file
 
 ```shell
 git clone https://github.com/30405208/automation_toolkit.git
-> Navigate to the root of the file, then:
+> Navigate to the root of the file using a terminal or command prompt, then:
 pip install -r requirements.txt
 ```
 
