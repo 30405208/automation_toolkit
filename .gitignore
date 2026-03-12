@@ -9,3 +9,6 @@ venv/
 
 # Workflow documentation
 dev_workflow.md
+
+# VS Code workspace settings
+automation_toolkit.code-workspace

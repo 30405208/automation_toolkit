@@ -2,3 +2,5 @@ argparse
 logging
 black
 ruff
+PySimpleGUI
+# reinstall pip install -r requirements.txt
