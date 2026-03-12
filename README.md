@@ -46,8 +46,8 @@ A simple cli calculator, string formatter and number stats tool.
 ---
 
 ## Installation
-Note: This project requires **Python ?.??** or higher.
-<!-- Update at the end with vermin -->
+* Note! You must be on Python 3.14.3 or higher, from python.org, not homebrew.
+Check with `python3 --version` outside any virtual environment, like .env or .venv.
 
 ### 1. Download and Install
 
@@ -55,14 +55,12 @@ Open your terminal or command prompt, navigate to a folder you can keep the file
 
 ```shell
 git clone https://github.com/30405208/automation_toolkit.git
+> Navigate to the root of the file, then:
 pip install -r requirements.txt
 ```
 
 ### 2. Create and activate virtual environment
 In your project folder inside a terminal or command prompt, type:
-
-* Note! You must be on Python 3.14, from python.org, not homebrew.
-Check with which python3 outside any virtual environment, like .env or .venv.
 
 - macOS / Linux
 ```shell
