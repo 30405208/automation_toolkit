@@ -18,7 +18,7 @@
 <!-- [![Dependency Status](https://img.shields.io/david/username/repo)](https://david-dm.org/username/repo) -->
 <!-- [![GitHub stars](https://img.shields.io/github/stars/username/repo?style=social)](https://github.com/username/repo/stargazers) -->
 <!-- [![GitHub forks](https://img.shields.io/github/forks/username/repo?style=social)](https://github.com/username/repo/network) -->
-<!-- [![Made with ❤️](https://img.shields.io/badge/made%20with-%E2%9D%A4-red)](https://github.com/username/repo) -->
+[![Made with ❤️](https://img.shields.io/badge/made%20with-%E2%9D%A4-red)](https://github.com/30405208/automation_toolkit)
 
 ---
 
@@ -93,13 +93,13 @@ Activate virtual environment as shown in
 - Windows
 While using (.venv)
 ```shell
-python automation_toolkit
+python scripts/calculator.py
 ```
 
 - macOS / Linux
 While using (.venv)
 ```shell
-python3 automation_toolkit
+python3 scripts/calculator.py
 ```
 ---
 
