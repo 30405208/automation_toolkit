@@ -61,6 +61,9 @@ pip install -r requirements.txt
 ### 2. Create and activate virtual environment
 In your project folder inside a terminal or command prompt, type:
 
+* Note! You must be on Python 3.14, from python.org, not homebrew.
+Check with which python3 outside any virtual environment, like .env or .venv.
+
 - macOS / Linux
 ```shell
 python3 -m venv .venv
@@ -75,7 +78,8 @@ py -m venv .venv
 
 - Install the project for editing
 ```shell
-pip install -e .
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
 - To turn off virtual environment:

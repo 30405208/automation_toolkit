@@ -1,4 +1,4 @@
-import PySimpleGUI as sg
+import FreeSimpleGUI as sg
 
 # All the stuff inside your window.
 layout = [  [sg.Text("What's your name?")],
