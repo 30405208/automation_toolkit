@@ -31,8 +31,6 @@ A simple cli calculator, string formatter and number stats tool.
 
 ## Table of Contents
 
-*Optional for short READMEs, recommended for long ones.*
-
 - [Installation](#installation)
 - [Usage](#usage)
 - [Features](#features--key-highlights)
@@ -56,10 +54,10 @@ Open your terminal or command prompt, navigate to a folder you can keep the file
 ```shell
 git clone https://github.com/30405208/automation_toolkit.git
 ```
-Now: > Navigate to the root of the file using a terminal or command prompt.
+* Now: Navigate to the root of the file using a terminal or command prompt.
 
 ### 2. Create and activate virtual environment
-In your project folder inside a terminal or command prompt, type:
+In your project folder inside a terminal or command prompt, enter:
 
 - macOS / Linux
 ```shell
