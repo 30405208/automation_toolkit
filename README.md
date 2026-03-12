@@ -86,8 +86,7 @@ deactivate
 
 ## Usage
 
-Activate virtual environment as shown in
-"### 1. Create and activate a virtual environment" above, then:
+Activate virtual environment, then:
 
 - Windows
 While using (.venv)
@@ -105,7 +104,14 @@ python3 scripts/calculator.py
 ## Features / Key Highlights
 
 <!--Update me -->
-- Feature 1
+- Calculator adapted from:
+https://trinket.io/pygame/e51fa16b0b
+
+### Bug fixes: 
+1) Pressing = without another number first no longer crashes the Calculator
+2) Layout too large for window, resized
+3) Updating % logic using Chat GPT ( Originally 1 % = gave the result 13)
+
 - Feature 2
 - Feature 3
 
