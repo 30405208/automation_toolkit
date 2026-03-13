@@ -113,6 +113,9 @@ https://trinket.io/pygame/e51fa16b0b
 3) Updating % logic ( Originally 1 % = gave the result 13)
 4) Adding support for keyboard buttons c, e and q to cancel
 5) Prevented the problem of endlessly large or small numbers being calculated or inputted
+6) Had decimal point appear when typed
+7) Adding light up keys consistently across key press and mouse hover
+8) Edit colour scheme
 
 - Feature 2
 - Feature 3

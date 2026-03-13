@@ -1,24 +1,51 @@
-import FreeSimpleGUI as sg 
+import FreeSimpleGUI as sg
+import time
 
 # ===== Button styles =====
 bw = {'size':(7,1), 'font':('Franklin Gothic Book', 24), 'button_color':("black","#F8F8F8")}
 bt = {'size':(7,1), 'font':('Franklin Gothic Book', 24), 'button_color':("black","#F1EABC")}
 bo = {'size':(15,1), 'font':('Franklin Gothic Book', 24), 'button_color':("black","#ECA527"), 'focus':True}
 
+# ===== Highlight / hover colors =====
+HOVER_COLOR = ("white", "#4A90E2")   # mouse-over text/background
+HIGHLIGHT_TIME = 0.08                 # seconds
+
+# Apply hover to all button styles
+for style in [bw, bt, bo]:
+    style['mouseover_colors'] = (None, HOVER_COLOR[1])
+
 # ===== Layout =====
 layout = [
-    [sg.Text('PyDataMath-II', size=(50,1), justification='right', background_color="#272533", 
-        text_color='white', font=('Franklin Gothic Book', 14, 'bold'))],
     [sg.Text('0', size=(10,1), justification='right', background_color='white', text_color='grey', 
         font=('Digital-7',48), relief='sunken', key="_DISPLAY_")],
-    [sg.Button('C',**bt), sg.Button('CE',**bt), sg.Button('%',**bt), sg.Button("/",**bt)],
-    [sg.Button('7',**bw), sg.Button('8',**bw), sg.Button('9',**bw), sg.Button("*",**bt)],
-    [sg.Button('4',**bw), sg.Button('5',**bw), sg.Button('6',**bw), sg.Button("-",**bt)],
-    [sg.Button('1',**bw), sg.Button('2',**bw), sg.Button('3',**bw), sg.Button("+",**bt)],    
-    [sg.Button('0',**bw), sg.Button('.',**bw), sg.Button('=',**bo, bind_return_key=True)],
+    [sg.Button('C', key='C', **bt), sg.Button('CE', key='CE', **bt), sg.Button('%', key='%', **bt), sg.Button("/", key='/', **bt)],
+    [sg.Button('7', key='7', **bw), sg.Button('8', key='8', **bw), sg.Button('9', key='9', **bw), sg.Button("*", key='*', **bt)],
+    [sg.Button('4', key='4', **bw), sg.Button('5', key='5', **bw), sg.Button('6', key='6', **bw), sg.Button("-", key='-', **bt)],
+    [sg.Button('1', key='1', **bw), sg.Button('2', key='2', **bw), sg.Button('3', key='3', **bw), sg.Button("+", key='+', **bt)],    
+    [sg.Button('0', key='0', **bw), sg.Button('.', key='.', **bw), sg.Button('=', key='=', **bo, bind_return_key=True)],
 ]
 
-window = sg.Window('PyDataMath-II', layout=layout, background_color="#272533", return_keyboard_events=True)
+window = sg.Window('PyDataMath-II', layout=layout, background_color="#272533", return_keyboard_events=True, finalize=True)
+
+# ===== Store original button colors =====
+original_colors = {key: window[key].ButtonColor for key in window.AllKeysDict if isinstance(window[key], sg.Button)}
+
+# ===== Track highlights =====
+button_highlights = {}  # key -> end_time
+
+def highlight_button(key):
+    if key in original_colors:
+        button_highlights[key] = time.time() + HIGHLIGHT_TIME
+
+def refresh_highlights():
+    now = time.time()
+    for key, end_time in list(button_highlights.items()):
+        button = window[key]
+        if now < end_time:
+            button.update(button_color=HOVER_COLOR)
+        else:
+            button.update(button_color=original_colors[key])
+            del button_highlights[key]
 
 # ===== Calculator state =====
 var = {
@@ -57,20 +84,14 @@ def format_number():
 
 def update_display(value):
     try:
-        # If number is an integer, show without decimals
         if int(value) == value:
             formatted = f"{int(value):,}"
         else:
-            # Otherwise show up to 4 decimals, but strip unnecessary trailing zeros
             formatted = f"{value:,.4f}".rstrip('0').rstrip('.')
-        
-        # Truncate if longer than max display length
         if len(formatted) > MAX_DISPLAY_LENGTH:
             formatted = formatted[:MAX_DISPLAY_LENGTH]
-        
         window['_DISPLAY_'].update(formatted)
     except:
-        # fallback for errors
         s = str(value)
         if len(s) > MAX_DISPLAY_LENGTH:
             s = s[:MAX_DISPLAY_LENGTH]
@@ -88,7 +109,6 @@ def delete_last_digit():
         var['front'].pop()
     update_display(format_number())
 
-# ===== Button/Key actions =====
 def number_click(digit):
     if var['decimal']:
         if len(var['back']) < MAX_BACK_DIGITS:
@@ -99,7 +119,6 @@ def number_click(digit):
                 var['front'] = [digit]
             else:
                 var['front'].append(digit)
-    # enforce limits
     current = format_number()
     if current > MAX_NUMBER:
         if var['decimal']:
@@ -124,7 +143,6 @@ def calculate_click():
     try:
         if var['operator']:
             result = eval(f"{var['x_val']}{var['operator']}{y_val}")
-            # enforce min/max
             if result > MAX_NUMBER:
                 result = MAX_NUMBER
             elif result < MIN_NUMBER:
@@ -160,17 +178,26 @@ def percent_click():
 
 # ===== Event loop =====
 while True:
-    event, values = window.read()
-    if event is None or (isinstance(event, str) and event.lower() == 'q'):
+    event, values = window.read(timeout=20)  # short timeout for non-blocking highlight updates
+
+    if event in (sg.WINDOW_CLOSED, 'Quit'):
         break
 
-    if isinstance(event, str) and event in '0123456789':
+    # Trigger keyboard flash highlights
+    if event in original_colors:
+        highlight_button(event)
+
+    # Refresh highlights
+    refresh_highlights()
+
+    # Handle calculator input
+    if event in '0123456789':
         number_click(event)
     elif event in ['+','-','*','/']:
         operator_click(event)
     elif event in ['=','\r']:
         calculate_click()
-    elif event in ['C','CE','Escape:27'] or (isinstance(event, str) and event.lower() == 'c'):
+    elif event in ['C','CE','Escape:27'] or (isinstance(event,str) and event.lower() == 'c'):
         clear_click()
         update_display(0.0)
         var['x_val'] = 0.0
@@ -180,13 +207,10 @@ while True:
     elif event == '.':
         if not var['decimal']:
             var['decimal'] = True
-
-            # ensure there is something before the decimal
             if not var['front']:
                 var['front'] = ['0']
-
-            # show decimal immediately
-            display = ''.join(var['front']) + '.'
-            window['_DISPLAY_'].update(display)
+            window['_DISPLAY_'].update(''.join(var['front']) + '.')
     elif event == '%':
         percent_click()
+
+window.close()
