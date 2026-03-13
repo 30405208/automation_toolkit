@@ -107,10 +107,12 @@ python3 scripts/calculator.py
 - Calculator adapted from:
 https://trinket.io/pygame/e51fa16b0b
 
-### Bug fixes: 
+### Bug fixes / Added features: 
 1) Pressing = without another number first no longer crashes the Calculator
 2) Layout too large for window, resized
-3) Updating % logic using Chat GPT ( Originally 1 % = gave the result 13)
+3) Updating % logic ( Originally 1 % = gave the result 13)
+4) Adding support for keyboard buttons c, e and q to cancel
+5) Prevented the problem of endlessly large or small numbers being calculated or inputted
 
 - Feature 2
 - Feature 3

@@ -1,15 +1,15 @@
-
 import FreeSimpleGUI as sg 
 
-# default settings
+# ===== Button styles =====
 bw = {'size':(7,1), 'font':('Franklin Gothic Book', 24), 'button_color':("black","#F8F8F8")}
 bt = {'size':(7,1), 'font':('Franklin Gothic Book', 24), 'button_color':("black","#F1EABC")}
 bo = {'size':(15,1), 'font':('Franklin Gothic Book', 24), 'button_color':("black","#ECA527"), 'focus':True}
 
+# ===== Layout =====
 layout = [
     [sg.Text('PyDataMath-II', size=(50,1), justification='right', background_color="#272533", 
         text_color='white', font=('Franklin Gothic Book', 14, 'bold'))],
-    [sg.Text('0.0000', size=(18,1), justification='right', background_color='black', text_color='red', 
+    [sg.Text('0', size=(10,1), justification='right', background_color='white', text_color='grey', 
         font=('Digital-7',48), relief='sunken', key="_DISPLAY_")],
     [sg.Button('C',**bt), sg.Button('CE',**bt), sg.Button('%',**bt), sg.Button("/",**bt)],
     [sg.Button('7',**bw), sg.Button('8',**bw), sg.Button('9',**bw), sg.Button("*",**bt)],
@@ -17,116 +17,176 @@ layout = [
     [sg.Button('1',**bw), sg.Button('2',**bw), sg.Button('3',**bw), sg.Button("+",**bt)],    
     [sg.Button('0',**bw), sg.Button('.',**bw), sg.Button('=',**bo, bind_return_key=True)],
 ]
-window = sg.Window('PyDataMath-II', layout=layout, background_color="#272533",  return_keyboard_events=True)
 
-''' calculator functions '''
-var = {'front':[], 'back':[], 'decimal':False, 'x_val':0.0, 'y_val':0.0, 'result':0.0, 'operator':''}
+window = sg.Window('PyDataMath-II', layout=layout, background_color="#272533", return_keyboard_events=True)
 
-# helper functions
+# ===== Calculator state =====
+var = {
+    'front': [],        # digits before decimal
+    'back': [],         # digits after decimal
+    'decimal': False,   # decimal flag
+    'x_val': 0.0,       # stored value for calculations
+    'operator': '',     # current operator
+    'result': 0.0       # last result
+}
+
+# ===== Configurable limits =====
+MAX_FRONT_DIGITS = 9
+MAX_BACK_DIGITS = 9
+MAX_NUMBER = 999999999
+MIN_NUMBER = -99999999
+MAX_DISPLAY_LENGTH = 999999999
+
+# ===== Helper functions =====
 def format_number():
     front = ''.join(var['front'])
     back = ''.join(var['back'])
-
-    # If both are empty, default to 0
     if not front and not back:
         return 0.0
-    
-    # If front is empty, assume 0
     if not front:
         front = '0'
-    
-    # If back is empty, just return the integer part
     if not back:
-        return float(front)
-
-    # Otherwise, combine front and back with decimal
-    return float(front + '.' + back)
-
-def update_display(display_value):
-    ''' update the calculator display after an event click '''
-    try:
-        window['_DISPLAY_'].update(value='{:,.4f}'.format(display_value))
-    except:
-        window['_DISPLAY_'].update(value=display_value)
-
-# click events
-def number_click(event):
-    ''' number button button click event '''
-    global var
-    if var['decimal']:
-        var['back'].append(event)
+        num = float(front)
     else:
-        var['front'].append(event)
-    update_display(format_number())
-    
+        num = float(front + '.' + back)
+    if num > MAX_NUMBER:
+        num = MAX_NUMBER
+    elif num < MIN_NUMBER:
+        num = MIN_NUMBER
+    return num
+
+def update_display(value):
+    try:
+        # If number is an integer, show without decimals
+        if int(value) == value:
+            formatted = f"{int(value):,}"
+        else:
+            # Otherwise show up to 4 decimals, but strip unnecessary trailing zeros
+            formatted = f"{value:,.4f}".rstrip('0').rstrip('.')
+        
+        # Truncate if longer than max display length
+        if len(formatted) > MAX_DISPLAY_LENGTH:
+            formatted = formatted[:MAX_DISPLAY_LENGTH]
+        
+        window['_DISPLAY_'].update(formatted)
+    except:
+        # fallback for errors
+        s = str(value)
+        if len(s) > MAX_DISPLAY_LENGTH:
+            s = s[:MAX_DISPLAY_LENGTH]
+        window['_DISPLAY_'].update(s)
+
 def clear_click():
-    ''' CE or C button click event '''
-    global var
     var['front'].clear()
     var['back'].clear()
-    var['decimal'] = False 
+    var['decimal'] = False
 
-def operator_click(event):
-    ''' + - / * button click event '''
-    global var
-    var['operator'] = event
-    try:
+def delete_last_digit():
+    if var['back']:
+        var['back'].pop()
+    elif var['front']:
+        var['front'].pop()
+    update_display(format_number())
+
+# ===== Button/Key actions =====
+def number_click(digit):
+    if var['decimal']:
+        if len(var['back']) < MAX_BACK_DIGITS:
+            var['back'].append(digit)
+    else:
+        if len(var['front']) < MAX_FRONT_DIGITS:
+            if var['front'] == ['0']:
+                var['front'] = [digit]
+            else:
+                var['front'].append(digit)
+    # enforce limits
+    current = format_number()
+    if current > MAX_NUMBER:
+        if var['decimal']:
+            var['back'].pop()
+        else:
+            var['front'].pop()
+    elif current < MIN_NUMBER:
+        if var['decimal']:
+            var['back'].pop()
+        else:
+            var['front'].pop()
+    update_display(format_number())
+
+def operator_click(op):
+    if var['front'] or var['back']:
         var['x_val'] = format_number()
-    except:
-        var['x_val'] = var['result']
+    var['operator'] = op
     clear_click()
 
 def calculate_click():
-    ''' equals button click event '''
-    global var
-    var['y_val'] = format_number()
+    y_val = format_number()
     try:
-        var['result'] = eval(str(var['x_val']) + var['operator'] + str(var['y_val']))
-        update_display(var['result'])
-        clear_click()    
-    except:
+        if var['operator']:
+            result = eval(f"{var['x_val']}{var['operator']}{y_val}")
+            # enforce min/max
+            if result > MAX_NUMBER:
+                result = MAX_NUMBER
+            elif result < MIN_NUMBER:
+                result = MIN_NUMBER
+            var['result'] = result
+            update_display(var['result'])
+            var['x_val'] = var['result']
+            clear_click()
+            var['operator'] = ''
+    except ZeroDivisionError:
         update_display("ERROR! DIV/0")
         clear_click()
+        var['x_val'] = 0.0
+        var['operator'] = ''
 
+def percent_click():
+    current = format_number()
+    if var['operator'] and var['x_val'] != 0:
+        percent_value = var['x_val'] * current / 100.0
+    else:
+        percent_value = current / 100.0
+    update_display(percent_value)
+    s = str(percent_value)
+    if '.' in s:
+        f, b = s.split('.')
+        var['front'] = list(f)
+        var['back'] = list(b)
+        var['decimal'] = True
+    else:
+        var['front'] = list(s)
+        var['back'] = []
+        var['decimal'] = False
+
+# ===== Event loop =====
 while True:
     event, values = window.read()
-    print(event)
-    if event is None:
+    if event is None or (isinstance(event, str) and event.lower() == 'q'):
         break
-    if event in ['0','1','2','3','4','5','6','7','8','9']:
+
+    if isinstance(event, str) and event in '0123456789':
         number_click(event)
-    if event in ['Escape:27','C','CE']: # 'Escape:27 for keyboard control
+    elif event in ['+','-','*','/']:
+        operator_click(event)
+    elif event in ['=','\r']:
+        calculate_click()
+    elif event in ['C','CE','Escape:27'] or (isinstance(event, str) and event.lower() == 'c'):
         clear_click()
         update_display(0.0)
-        var['result'] = 0.0
-    if event in ['+','-','*','/']:
-        operator_click(event)
-    if event == '=':
-        calculate_click()
-    if event == '.':
-        var['decimal'] = True
-    if event == '%':
-        current = format_number()  # number currently being typed
-        
-        if var['operator'] and var['x_val'] is not None:
-            # Calculate percent of the first number (x_val)
-            percent_value = var['x_val'] * current / 100.0
-        else:
-            # Standalone %, just divide by 100
-            percent_value = current / 100.0
-
-        # Update display
-        update_display(percent_value)
-        
-        # Replace current entry with the percent value
-        # Update front and back arrays
-        s = str(percent_value)
-        if '.' in s:
-            front_part, back_part = s.split('.')
-            var['front'] = list(front_part)
-            var['back'] = list(back_part)
+        var['x_val'] = 0.0
+        var['operator'] = ''
+    elif event in ['BackSpace','\x08']:
+        delete_last_digit()
+    elif event == '.':
+        if not var['decimal']:
             var['decimal'] = True
-        else:
-            var['front'] = list(s)
-            var['back'] = []
-            var['decimal'] = False
+
+            # ensure there is something before the decimal
+            if not var['front']:
+                var['front'] = ['0']
+
+            # show decimal immediately
+            display = ''.join(var['front']) + '.'
+            window['_DISPLAY_'].update(display)
+    elif event == '%':
+        percent_click()
